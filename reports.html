@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics - Dayflow HRMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Dayflow HRMS</h1>
+                <nav class="nav">
+                    <a href="admin.html">Dashboard</a>
+                    <a href="reports.html" class="active">Reports</a>
+                    <a href="index.html" class="logout-link">Logout</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Reports & Analytics</h2>
+            </div>
+
+            <div class="reports-container">
+                <div class="reports-filters">
+                    <div class="filter-group">
+                        <label>Report Type</label>
+                        <select id="reportType">
+                            <option value="attendance">Attendance Report</option>
+                            <option value="salary">Salary Slips</option>
+                            <option value="leave">Leave Report</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Employee</label>
+                        <select id="employeeFilter">
+                            <option value="all">All Employees</option>
+                            <option value="emp001">John Doe</option>
+                            <option value="emp002">Jane Smith</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Date Range</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div class="filter-group">
+                        <label>&nbsp;</label>
+                        <input type="date" id="endDate">
+                    </div>
+                    <div class="filter-group">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                    </div>
+                </div>
+
+                <div class="analytics-dashboard">
+                    <div class="analytics-cards">
+                        <div class="analytics-card">
+                            <h3>Total Employees</h3>
+                            <p class="analytics-value">150</p>
+                            <span class="analytics-change positive">+5% from last month</span>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Present Today</h3>
+                            <p class="analytics-value">142</p>
+                            <span class="analytics-change">94.7% attendance</span>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Pending Leaves</h3>
+                            <p class="analytics-value">8</p>
+                            <span class="analytics-change">Requires approval</span>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Monthly Payroll</h3>
+                            <p class="analytics-value">$900K</p>
+                            <span class="analytics-change">January 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-results" id="reportResults">
+                    <h3>Attendance Report</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee ID</th>
+                                    <th>Name</th>
+                                    <th>Date</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Status</th>
+                                    <th>Hours</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>EMP001</td>
+                                    <td>John Doe</td>
+                                    <td>2024-01-15</td>
+                                    <td>09:00 AM</td>
+                                    <td>06:00 PM</td>
+                                    <td><span class="status-badge status-present">Present</span></td>
+                                    <td>9.0</td>
+                                </tr>
+                                <tr>
+                                    <td>EMP002</td>
+                                    <td>Jane Smith</td>
+                                    <td>2024-01-15</td>
+                                    <td>09:15 AM</td>
+                                    <td>05:45 PM</td>
+                                    <td><span class="status-badge status-present">Present</span></td>
+                                    <td>8.5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn btn-primary">Export to PDF</button>
+                        <button class="btn btn-secondary">Export to Excel</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

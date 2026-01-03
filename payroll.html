@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll - Dayflow HRMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Dayflow HRMS</h1>
+                <nav class="nav">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="attendance.html">Attendance</a>
+                    <a href="leave.html">Leave</a>
+                    <a href="payroll.html" class="active">Payroll</a>
+                    <a href="index.html" class="logout-link">Logout</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Payroll & Salary</h2>
+            </div>
+
+            <div class="payroll-container">
+                <div class="payroll-summary">
+                    <div class="summary-card">
+                        <h3>Current Month Salary</h3>
+                        <p class="amount">$6,000.00</p>
+                        <span class="period">January 2024</span>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Year to Date</h3>
+                        <p class="amount">$72,000.00</p>
+                        <span class="period">2024</span>
+                    </div>
+                </div>
+
+                <div class="payroll-details">
+                    <h3>Salary Breakdown</h3>
+                    <div class="salary-breakdown">
+                        <div class="breakdown-row">
+                            <span class="breakdown-label">Basic Salary</span>
+                            <span class="breakdown-value">$5,000.00</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span class="breakdown-label">Housing Allowance</span>
+                            <span class="breakdown-value">$500.00</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span class="breakdown-label">Transport Allowance</span>
+                            <span class="breakdown-value">$300.00</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span class="breakdown-label">Medical Allowance</span>
+                            <span class="breakdown-value">$200.00</span>
+                        </div>
+                        <div class="breakdown-row breakdown-total">
+                            <span class="breakdown-label">Gross Salary</span>
+                            <span class="breakdown-value">$6,000.00</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span class="breakdown-label">Tax Deduction</span>
+                            <span class="breakdown-value">-$1,200.00</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span class="breakdown-label">Insurance</span>
+                            <span class="breakdown-value">-$300.00</span>
+                        </div>
+                        <div class="breakdown-row breakdown-total">
+                            <span class="breakdown-label">Net Salary</span>
+                            <span class="breakdown-value">$4,500.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payroll-history">
+                    <h3>Salary History</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Month</th>
+                                    <th>Gross Salary</th>
+                                    <th>Deductions</th>
+                                    <th>Net Salary</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>January 2024</td>
+                                    <td>$6,000.00</td>
+                                    <td>$1,500.00</td>
+                                    <td>$4,500.00</td>
+                                    <td><span class="status-badge status-approved">Paid</span></td>
+                                    <td><button class="btn btn-small">Download Slip</button></td>
+                                </tr>
+                                <tr>
+                                    <td>December 2023</td>
+                                    <td>$6,000.00</td>
+                                    <td>$1,500.00</td>
+                                    <td>$4,500.00</td>
+                                    <td><span class="status-badge status-approved">Paid</span></td>
+                                    <td><button class="btn btn-small">Download Slip</button></td>
+                                </tr>
+                                <tr>
+                                    <td>November 2023</td>
+                                    <td>$6,000.00</td>
+                                    <td>$1,500.00</td>
+                                    <td>$4,500.00</td>
+                                    <td><span class="status-badge status-approved">Paid</span></td>
+                                    <td><button class="btn btn-small">Download Slip</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Dayflow HRMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Dayflow HRMS</h1>
+                <nav class="nav">
+                    <a href="admin.html" class="active">Dashboard</a>
+                    <a href="reports.html">Reports</a>
+                    <a href="index.html" class="logout-link">Logout</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Admin Dashboard</h2>
+            </div>
+
+            <div class="admin-cards">
+                <div class="admin-card">
+                    <h3>Employee Management</h3>
+                    <p>View and manage all employees</p>
+                    <div class="card-stat">150 Employees</div>
+                    <button class="btn btn-primary" onclick="viewEmployees()">View Employees</button>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Leave Approvals</h3>
+                    <p>Review and approve leave requests</p>
+                    <div class="card-stat">8 Pending</div>
+                    <button class="btn btn-primary" onclick="viewLeaveApprovals()">Review Requests</button>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Attendance Records</h3>
+                    <p>Monitor employee attendance</p>
+                    <div class="card-stat">142 Present Today</div>
+                    <button class="btn btn-primary" onclick="viewAttendance()">View Records</button>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Payroll Management</h3>
+                    <p>Manage salaries and payroll</p>
+                    <div class="card-stat">$900K Monthly</div>
+                    <button class="btn btn-primary" onclick="viewPayroll()">Manage Payroll</button>
+                </div>
+            </div>
+
+            <div class="admin-sections">
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3>Employee List</h3>
+                        <input type="text" placeholder="Search employees..." class="search-input">
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Position</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>EMP001</td>
+                                    <td>John Doe</td>
+                                    <td>Engineering</td>
+                                    <td>Software Developer</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td><button class="btn btn-small">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>EMP002</td>
+                                    <td>Jane Smith</td>
+                                    <td>Marketing</td>
+                                    <td>Marketing Manager</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td><button class="btn btn-small">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>EMP003</td>
+                                    <td>Mike Johnson</td>
+                                    <td>HR</td>
+                                    <td>HR Officer</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td><button class="btn btn-small">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3>Pending Leave Approvals</h3>
+                    </div>
+                    <div class="leave-approval-list">
+                        <div class="leave-approval-item">
+                            <div class="leave-info">
+                                <h4>John Doe</h4>
+                                <p>Paid Leave • Jan 20 - Jan 22, 2024</p>
+                                <span class="leave-reason">Family vacation</span>
+                            </div>
+                            <div class="leave-actions">
+                                <button class="btn btn-success" onclick="approveLeave(1)">Approve</button>
+                                <button class="btn btn-danger" onclick="rejectLeave(1)">Reject</button>
+                            </div>
+                        </div>
+                        <div class="leave-approval-item">
+                            <div class="leave-info">
+                                <h4>Jane Smith</h4>
+                                <p>Sick Leave • Jan 18 - Jan 19, 2024</p>
+                                <span class="leave-reason">Medical appointment</span>
+                            </div>
+                            <div class="leave-actions">
+                                <button class="btn btn-success" onclick="approveLeave(2)">Approve</button>
+                                <button class="btn btn-danger" onclick="rejectLeave(2)">Reject</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

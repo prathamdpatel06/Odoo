@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management - Dayflow HRMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Dayflow HRMS</h1>
+                <nav class="nav">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="attendance.html">Attendance</a>
+                    <a href="leave.html" class="active">Leave</a>
+                    <a href="payroll.html">Payroll</a>
+                    <a href="index.html" class="logout-link">Logout</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Leave & Time-Off Management</h2>
+                <button class="btn btn-primary" onclick="showLeaveForm()">Apply for Leave</button>
+            </div>
+
+            <div class="leave-container">
+                <div class="leave-balance">
+                    <h3>Leave Balance</h3>
+                    <div class="balance-cards">
+                        <div class="balance-card">
+                            <span class="balance-label">Paid Leave</span>
+                            <span class="balance-value">12 / 20</span>
+                        </div>
+                        <div class="balance-card">
+                            <span class="balance-label">Sick Leave</span>
+                            <span class="balance-value">5 / 10</span>
+                        </div>
+                        <div class="balance-card">
+                            <span class="balance-label">Unpaid Leave</span>
+                            <span class="balance-value">Unlimited</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leave-form-section" id="leaveFormSection" style="display: none;">
+                    <h3>Apply for Leave</h3>
+                    <form id="leaveForm" class="leave-form">
+                        <div class="form-group">
+                            <label for="leaveType">Leave Type</label>
+                            <select id="leaveType" name="leaveType" required>
+                                <option value="">Select Leave Type</option>
+                                <option value="paid">Paid Leave</option>
+                                <option value="sick">Sick Leave</option>
+                                <option value="unpaid">Unpaid Leave</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startDate">Start Date</label>
+                                <input type="date" id="startDate" name="startDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="endDate">End Date</label>
+                                <input type="date" id="endDate" name="endDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="remarks">Remarks / Reason</label>
+                            <textarea id="remarks" name="remarks" rows="4" placeholder="Enter reason for leave..." required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Submit Request</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideLeaveForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="leave-requests">
+                    <h3>My Leave Requests</h3>
+                    <div class="request-tabs">
+                        <button class="tab-btn active" onclick="filterRequests('all')">All</button>
+                        <button class="tab-btn" onclick="filterRequests('pending')">Pending</button>
+                        <button class="tab-btn" onclick="filterRequests('approved')">Approved</button>
+                        <button class="tab-btn" onclick="filterRequests('rejected')">Rejected</button>
+                    </div>
+
+                    <div class="requests-list" id="requestsList">
+                        <div class="request-item" data-status="pending">
+                            <div class="request-header">
+                                <h4>Paid Leave</h4>
+                                <span class="status-badge status-pending">Pending</span>
+                            </div>
+                            <div class="request-details">
+                                <p><strong>Date Range:</strong> Jan 20, 2024 - Jan 22, 2024</p>
+                                <p><strong>Duration:</strong> 3 days</p>
+                                <p><strong>Reason:</strong> Family vacation</p>
+                                <p><strong>Applied On:</strong> Jan 15, 2024</p>
+                            </div>
+                        </div>
+
+                        <div class="request-item" data-status="approved">
+                            <div class="request-header">
+                                <h4>Sick Leave</h4>
+                                <span class="status-badge status-approved">Approved</span>
+                            </div>
+                            <div class="request-details">
+                                <p><strong>Date Range:</strong> Jan 10, 2024 - Jan 11, 2024</p>
+                                <p><strong>Duration:</strong> 2 days</p>
+                                <p><strong>Reason:</strong> Medical appointment</p>
+                                <p><strong>Applied On:</strong> Jan 8, 2024</p>
+                                <p><strong>Approved By:</strong> HR Manager</p>
+                                <p><strong>Approved On:</strong> Jan 9, 2024</p>
+                            </div>
+                        </div>
+
+                        <div class="request-item" data-status="rejected">
+                            <div class="request-header">
+                                <h4>Unpaid Leave</h4>
+                                <span class="status-badge status-rejected">Rejected</span>
+                            </div>
+                            <div class="request-details">
+                                <p><strong>Date Range:</strong> Dec 25, 2023 - Dec 30, 2023</p>
+                                <p><strong>Duration:</strong> 6 days</p>
+                                <p><strong>Reason:</strong> Personal work</p>
+                                <p><strong>Applied On:</strong> Dec 20, 2023</p>
+                                <p><strong>Rejected By:</strong> HR Manager</p>
+                                <p><strong>Comments:</strong> Too many days requested during peak period</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

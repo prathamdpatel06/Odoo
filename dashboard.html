@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard - Dayflow HRMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Dayflow HRMS</h1>
+                <nav class="nav">
+                    <a href="dashboard.html" class="active">Dashboard</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="attendance.html">Attendance</a>
+                    <a href="leave.html">Leave</a>
+                    <a href="payroll.html">Payroll</a>
+                    <a href="index.html" class="logout-link">Logout</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="welcome-section">
+                <h2>Welcome back, John Doe!</h2>
+                <p class="welcome-subtitle">Here's your overview for today</p>
+            </div>
+
+            <div class="dashboard-cards">
+                <a href="profile.html" class="dashboard-card">
+                    <div class="card-icon">👤</div>
+                    <h3>My Profile</h3>
+                    <p>View and edit your profile information</p>
+                </a>
+
+                <a href="attendance.html" class="dashboard-card">
+                    <div class="card-icon">📅</div>
+                    <h3>Attendance</h3>
+                    <p>Check in/out and view attendance records</p>
+                    <span class="card-badge">Today: Present</span>
+                </a>
+
+                <a href="leave.html" class="dashboard-card">
+                    <div class="card-icon">🏖️</div>
+                    <h3>Leave Requests</h3>
+                    <p>Apply for leave and track your requests</p>
+                    <span class="card-badge">2 Pending</span>
+                </a>
+
+                <a href="payroll.html" class="dashboard-card">
+                    <div class="card-icon">💰</div>
+                    <h3>Payroll</h3>
+                    <p>View salary details and download payslips</p>
+                </a>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-widget">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-icon">✓</span>
+                            <div class="activity-content">
+                                <p><strong>Check-in</strong> completed</p>
+                                <span class="activity-time">Today at 9:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">📝</span>
+                            <div class="activity-content">
+                                <p><strong>Leave request</strong> submitted</p>
+                                <span class="activity-time">2 days ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">💰</span>
+                            <div class="activity-content">
+                                <p><strong>Salary slip</strong> for January available</p>
+                                <span class="activity-time">5 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-widget">
+                    <h3>Quick Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value">95%</span>
+                            <span class="stat-label">Attendance Rate</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Leave Days Left</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">$6,000</span>
+                            <span class="stat-label">Monthly Salary</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

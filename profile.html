@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Profile - Dayflow HRMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Dayflow HRMS</h1>
+                <nav class="nav">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="profile.html" class="active">Profile</a>
+                    <a href="attendance.html">Attendance</a>
+                    <a href="leave.html">Leave</a>
+                    <a href="payroll.html">Payroll</a>
+                    <a href="index.html" class="logout-link">Logout</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>My Profile</h2>
+                <button class="btn btn-secondary" onclick="toggleEditMode()">Edit Profile</button>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-sidebar">
+                    <div class="profile-picture-container">
+                        <img src="https://via.placeholder.com/150" alt="Profile Picture" id="profilePicture" class="profile-picture">
+                        <button class="btn btn-small" onclick="document.getElementById('pictureInput').click()">Change Photo</button>
+                        <input type="file" id="pictureInput" accept="image/*" style="display: none;">
+                    </div>
+                    <div class="profile-status">
+                        <span class="status-badge status-active">Active</span>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <div class="profile-section">
+                        <h3>Personal Details</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Employee ID</label>
+                                <input type="text" value="EMP001" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="fullName" value="John Doe" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="email" value="john.doe@company.com" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="phone" value="+1 234 567 8900" readonly>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Address</label>
+                                <textarea id="address" readonly>123 Main Street, City, State 12345</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" value="1990-01-15" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Gender</label>
+                                <input type="text" value="Male" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>Job Details</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Department</label>
+                                <input type="text" value="Engineering" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Position</label>
+                                <input type="text" value="Software Developer" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Employee Type</label>
+                                <input type="text" value="Full-time" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Joining Date</label>
+                                <input type="date" value="2020-01-15" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Manager</label>
+                                <input type="text" value="Jane Smith" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Work Location</label>
+                                <input type="text" value="New York Office" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>Salary Structure</h3>
+                        <div class="salary-grid">
+                            <div class="salary-item">
+                                <span class="salary-label">Basic Salary</span>
+                                <span class="salary-value">$5,000</span>
+                            </div>
+                            <div class="salary-item">
+                                <span class="salary-label">Allowances</span>
+                                <span class="salary-value">$1,000</span>
+                            </div>
+                            <div class="salary-item">
+                                <span class="salary-label">Total</span>
+                                <span class="salary-value">$6,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>Documents</h3>
+                        <div class="documents-list">
+                            <div class="document-item">
+                                <span class="document-icon">📄</span>
+                                <span class="document-name">Employment Contract.pdf</span>
+                                <button class="btn btn-small">Download</button>
+                            </div>
+                            <div class="document-item">
+                                <span class="document-icon">📄</span>
+                                <span class="document-name">ID Proof.pdf</span>
+                                <button class="btn btn-small">Download</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions" id="editActions" style="display: none;">
+                        <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+                        <button class="btn btn-secondary" onclick="cancelEdit()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

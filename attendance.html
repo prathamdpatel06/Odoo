@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - Dayflow HRMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Dayflow HRMS</h1>
+                <nav class="nav">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="attendance.html" class="active">Attendance</a>
+                    <a href="leave.html">Leave</a>
+                    <a href="payroll.html">Payroll</a>
+                    <a href="index.html" class="logout-link">Logout</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Attendance Management</h2>
+            </div>
+
+            <div class="attendance-container">
+                <div class="check-in-section">
+                    <div class="check-in-card">
+                        <h3>Today's Attendance</h3>
+                        <div class="current-time" id="currentTime"></div>
+                        <div class="check-in-status" id="checkInStatus">
+                            <p>Status: <span id="statusText">Not Checked In</span></p>
+                        </div>
+                        <div class="check-in-actions">
+                            <button class="btn btn-success btn-large" id="checkInBtn" onclick="checkIn()">Check In</button>
+                            <button class="btn btn-danger btn-large" id="checkOutBtn" onclick="checkOut()" style="display: none;">Check Out</button>
+                        </div>
+                        <div class="check-in-times" id="checkInTimes" style="display: none;">
+                            <p>Check In: <span id="checkInTime">-</span></p>
+                            <p>Check Out: <span id="checkOutTime">-</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attendance-views">
+                    <div class="view-tabs">
+                        <button class="tab-btn active" onclick="switchView('daily')">Daily View</button>
+                        <button class="tab-btn" onclick="switchView('weekly')">Weekly View</button>
+                    </div>
+
+                    <div class="view-content" id="dailyView">
+                        <h3>Daily Attendance</h3>
+                        <div class="date-selector">
+                            <input type="date" id="attendanceDate" onchange="loadAttendance()">
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Check In</th>
+                                        <th>Check Out</th>
+                                        <th>Hours</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dailyTableBody">
+                                    <tr>
+                                        <td>2024-01-15</td>
+                                        <td>09:00 AM</td>
+                                        <td>06:00 PM</td>
+                                        <td>9.0</td>
+                                        <td><span class="status-badge status-present">Present</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-14</td>
+                                        <td>09:15 AM</td>
+                                        <td>05:45 PM</td>
+                                        <td>8.5</td>
+                                        <td><span class="status-badge status-present">Present</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-13</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td><span class="status-badge status-absent">Absent</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-12</td>
+                                        <td>09:00 AM</td>
+                                        <td>01:00 PM</td>
+                                        <td>4.0</td>
+                                        <td><span class="status-badge status-halfday">Half Day</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-11</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td><span class="status-badge status-leave">Leave</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="view-content" id="weeklyView" style="display: none;">
+                        <h3>Weekly Attendance</h3>
+                        <div class="week-selector">
+                            <button class="btn btn-small" onclick="previousWeek()">← Previous</button>
+                            <span id="weekRange">Week of Jan 15, 2024</span>
+                            <button class="btn btn-small" onclick="nextWeek()">Next →</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Day</th>
+                                        <th>Date</th>
+                                        <th>Check In</th>
+                                        <th>Check Out</th>
+                                        <th>Hours</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="weeklyTableBody">
+                                    <tr>
+                                        <td>Monday</td>
+                                        <td>2024-01-15</td>
+                                        <td>09:00 AM</td>
+                                        <td>06:00 PM</td>
+                                        <td>9.0</td>
+                                        <td><span class="status-badge status-present">Present</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tuesday</td>
+                                        <td>2024-01-16</td>
+                                        <td>09:15 AM</td>
+                                        <td>05:45 PM</td>
+                                        <td>8.5</td>
+                                        <td><span class="status-badge status-present">Present</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Wednesday</td>
+                                        <td>2024-01-17</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td><span class="status-badge status-leave">Leave</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Thursday</td>
+                                        <td>2024-01-18</td>
+                                        <td>09:00 AM</td>
+                                        <td>06:00 PM</td>
+                                        <td>9.0</td>
+                                        <td><span class="status-badge status-present">Present</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Friday</td>
+                                        <td>2024-01-19</td>
+                                        <td>09:00 AM</td>
+                                        <td>01:00 PM</td>
+                                        <td>4.0</td>
+                                        <td><span class="status-badge status-halfday">Half Day</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="weekly-summary">
+                            <p><strong>Total Hours:</strong> 30.5 hours</p>
+                            <p><strong>Present Days:</strong> 3</p>
+                            <p><strong>Leave Days:</strong> 1</p>
+                            <p><strong>Half Days:</strong> 1</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
